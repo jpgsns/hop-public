@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Sobre" description="João Paulo — trajetória, posicionamento e forma de pensar.">
+  <div class="container">
+
+    <div class="page-header">
+      <h1>Sobre</h1>
+      <p>Profissional de produto construindo na interseção com IA.</p>
+    </div>
+
+    <section class="bio">
+      <p>
+        Sou João Paulo, trabalho com produto e venho dedicando atenção crescente ao impacto da IA generativa
+        em como construímos software, tomamos decisões e criamos valor.
+      </p>
+      <p>
+        Minha forma de trabalhar mistura visão estratégica com execução técnica — gosto de entender sistemas
+        por inteiro antes de propor soluções. Isso me levou naturalmente a usar IA como copiloto real de engenharia,
+        não apenas como ferramenta de texto.
+      </p>
+      <p>
+        Fora do trabalho formal, construo apps e automações pessoais pela <strong>Hop</strong> — minha empresa hobby
+        onde experimento ideias e aprendo fazendo.
+      </p>
+    </section>
+
+    <hr />
+
+    <section class="section">
+      <h2>Como penso sobre IA</h2>
+      <p>
+        As melhores ferramentas de IA são as que amplificam o que as pessoas já sabem fazer — não as que substituem
+        o julgamento humano. Meu interesse está em entender onde essa fronteira está e como projetar produtos
+        que tirem proveito disso sem criar dependência cega.
+      </p>
+      <p>
+        Também acredito que IA muda o perfil de quem cria software: um bom profissional de produto hoje precisa
+        entender suficientemente de código, dados e arquitetura para colaborar com IA de forma eficaz.
+        Não para ser engenheiro, mas para não ser limitado por falta de vocabulário técnico.
+      </p>
+    </section>
+
+    <hr />
+
+    <section class="section">
+      <h2>Stack e ferramentas</h2>
+      <div class="stack-list">
+        <div class="stack-item">
+          <span class="stack-label">IA / LLMs</span>
+          <span>Claude, Claude Code, prompting estruturado</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-label">Produto</span>
+          <span>Pesquisa, roadmap, métricas, priorização</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-label">Automação</span>
+          <span>Windmill, n8n, Supabase, Telegram bots</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-label">Frontend</span>
+          <span>Astro, TypeScript, HTML/CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="section">
+      <h2>Projetos pessoais</h2>
+      <p>
+        Construo dentro da <strong>Hop</strong> — um hub pessoal de tecnologia onde centralizo apps e automações
+        que resolvem problemas reais do dia a dia. Não é uma empresa, é um laboratório.
+        Os projetos servem tanto para aprender quanto para usar de verdade.
+      </p>
+    </section>
+
+  </div>
+</Layout>
+
+<style>
+  .bio p, .section p {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 620px;
+    margin-bottom: 20px;
+  }
+  .bio p strong, .section p strong { color: var(--text); }
+  .section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stack-item {
+    display: flex;
+    gap: 20px;
+    font-size: 15px;
+    align-items: baseline;
+  }
+  .stack-label {
+    min-width: 120px;
+    font-weight: 500;
+    color: var(--text);
+    font-size: 14px;
+  }
+  .stack-item span:last-child { color: var(--text-muted); }
+</style>

@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const artigos = [
+  {
+    data: 'Em breve',
+    titulo: 'IA como copiloto de produto — o que muda no dia a dia',
+    descricao: 'Como uso Claude Code no trabalho real: o que funciona, o que não funciona e o que aprendi sobre colaboração com modelos de linguagem.',
+    tags: ['IA', 'Produto'],
+    publicado: false,
+  },
+  {
+    data: 'Em breve',
+    titulo: 'Por que self-host ainda faz sentido em 2025',
+    descricao: 'A lógica por trás de rodar Windmill numa VPS própria em vez de usar SaaS — controle, custo e aprendizado.',
+    tags: ['Infra', 'Automação'],
+    publicado: false,
+  },
+];
+---
+
+<Layout title="Escrita" description="Artigos e reflexões de João Paulo sobre produto, IA e tecnologia.">
+  <div class="container">
+
+    <div class="page-header">
+      <h1>Escrita</h1>
+      <p>Reflexões sobre produto, IA e o que aprendo construindo coisas.</p>
+    </div>
+
+    <div class="articles">
+      {artigos.map((a) => (
+        <article class={`article ${!a.publicado ? 'draft' : ''}`}>
+          <div class="article-meta">
+            <span class="article-date">{a.data}</span>
+            <div class="article-tags">
+              {a.tags.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          </div>
+          <h2>{a.titulo}</h2>
+          <p>{a.descricao}</p>
+          {!a.publicado && <span class="draft-badge">Rascunho</span>}
+        </article>
+      ))}
+    </div>
+
+    <div class="empty-note">
+      <p>
+        Ainda publicando os primeiros textos.<br />
+        Acompanhe pelo <a href="https://linkedin.com/in/joaopaulo-gsnsilva" target="_blank" rel="noopener">LinkedIn</a> quando saírem.
+      </p>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+  .articles { display: flex; flex-direction: column; gap: 0; }
+
+  .article {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .article.draft { opacity: 0.55; }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .article-date {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .article-tags { display: flex; gap: 8px; }
+  .article h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .article p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-width: 560px;
+  }
+  .draft-badge {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .empty-note {
+    padding: 40px 0 0;
+  }
+  .empty-note p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .empty-note a {
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+  }
+  .empty-note a:hover { border-color: var(--text); }
+</style>

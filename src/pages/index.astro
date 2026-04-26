@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="João Paulo" description="Profissional de produto com foco em IA aplicada.">
+  <div class="container">
+
+    <section class="hero">
+      <p class="label">João Paulo · São Paulo, BR</p>
+      <h1>Produto com foco em<br />IA aplicada.</h1>
+      <p class="sub">
+        Penso em sistemas, estratégia e experiência do usuário.<br />
+        Construo produtos e automações que resolvem problemas reais.
+      </p>
+      <div class="cta-row">
+        <a href={`${base}/projetos`} class="btn-primary">Ver projetos →</a>
+        <a href={`${base}/sobre`} class="btn-secondary">Sobre mim</a>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="projects-preview">
+      <p class="section-label">Projetos recentes</p>
+      <div class="cards">
+
+        <a href={`${base}/projetos`} class="card">
+          <div class="card-top">
+            <span class="card-icon">💰</span>
+            <span class="tag">IA + Produto</span>
+          </div>
+          <h3>HopFlow</h3>
+          <p>Cockpit de orçamento pessoal com relatórios automáticos via Telegram e análise inteligente de gastos.</p>
+          <span class="card-link">Ver detalhes →</span>
+        </a>
+
+        <a href={`${base}/projetos`} class="card">
+          <div class="card-top">
+            <span class="card-icon">⚡</span>
+            <span class="tag">Automação</span>
+          </div>
+          <h3>Windmill Hub</h3>
+          <p>Motor de automações self-hosted para centralizar fluxos pessoais e integrações com Claude Code.</p>
+          <span class="card-link">Ver detalhes →</span>
+        </a>
+
+        <a href={`${base}/projetos`} class="card">
+          <div class="card-top">
+            <span class="card-icon">🥦</span>
+            <span class="tag">Em construção</span>
+          </div>
+          <h3>HopNutri</h3>
+          <p>App de gestão alimentar com foco em hábitos e acompanhamento nutricional simplificado.</p>
+          <span class="card-link">Ver detalhes →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="about-strip">
+      <div class="about-text">
+        <p class="section-label">Sobre</p>
+        <p>
+          Tenho background em produto e venho construindo na interseção entre IA generativa e experiência do usuário.
+          Acredito que as melhores ferramentas de IA são invisíveis — elas amplificam o que as pessoas já sabem fazer.
+        </p>
+        <a href={`${base}/sobre`} class="inline-link">Ler mais →</a>
+      </div>
+    </section>
+
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    padding: 64px 0 56px;
+  }
+  .label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+    margin-bottom: 20px;
+  }
+  .hero .sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 10px 4px;
+    transition: color 0.15s;
+  }
+  .btn-secondary:hover { color: var(--text); }
+
+  /* Projects */
+  .projects-preview { margin-bottom: 0; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover {
+    border-color: #c5c5c2;
+    transform: translateY(-2px);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .card-icon { font-size: 22px; }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .card-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-top: 4px;
+  }
+
+  /* About strip */
+  .about-strip {
+    padding: 0 0 8px;
+  }
+  .about-strip p:not(.section-label) {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+  .inline-link {
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: border-color 0.15s;
+  }
+  .inline-link:hover { border-color: var(--text); }
+</style>

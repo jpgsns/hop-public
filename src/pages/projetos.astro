@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projetos = [
+  {
+    icon: '💰',
+    nome: 'HopFlow',
+    status: 'Em produção',
+    tags: ['Supabase', 'Windmill', 'Telegram', 'IA'],
+    descricao:
+      'Cockpit de orçamento pessoal construído sobre Supabase. Registra receitas e despesas, compara gastos com limites mensais por categoria e envia relatórios automáticos diários via Telegram às 7h.',
+    destaques: [
+      'Relatório diário com análise de gastos por categoria e limite proporcional do mês',
+      'Integração com Telegram para entrega automática sem abrir app',
+      'Pipeline de automação via Windmill com schedule UTC→BRT',
+      'Schema robusto com suporte a estornos, ajustes e projeções',
+    ],
+    aprendizados: 'Construir para uso real muda tudo. O que parece simples (somar gastos) vira complexo quando existem estornos negativos, fuso horário e regras de orçamento proporcional.',
+  },
+  {
+    icon: '⚡',
+    nome: 'Windmill Hub',
+    status: 'Ativo',
+    tags: ['Windmill', 'Docker', 'GitHub Actions', 'VPS'],
+    descricao:
+      'Motor de automações self-hosted rodando numa VPS da Hostinger. Centraliza todos os flows pessoais com versionamento no GitHub e deploy automático via Actions.',
+    destaques: [
+      'CI/CD completo: push no GitHub → deploy automático no Windmill',
+      'Integração com Claude Code via MCP para criar e disparar flows por conversa',
+      'Scripts e flows organizados por domínio (financeiro, notificações, etc.)',
+      'SSH configurado para gerenciamento direto da infraestrutura',
+    ],
+    aprendizados: 'Self-hosting vale a pena quando você controla o que roda — sem limites de execução, sem surpresas de custo e com acesso total aos logs.',
+  },
+  {
+    icon: '🥦',
+    nome: 'HopNutri',
+    status: 'Em construção',
+    tags: ['Supabase', 'IA', 'Mobile'],
+    descricao:
+      'App de gestão alimentar com foco em hábitos e acompanhamento nutricional simplificado. Em desenvolvimento inicial.',
+    destaques: [
+      'Registro alimentar com categorias e metas diárias',
+      'Análise de padrões e sugestões baseadas em histórico',
+    ],
+    aprendizados: '',
+  },
+];
+---
+
+<Layout title="Projetos" description="Projetos e experimentos de João Paulo em produto e IA.">
+  <div class="container">
+
+    <div class="page-header">
+      <h1>Projetos</h1>
+      <p>Coisas que construo para aprender fazendo — apps reais com problemas reais.</p>
+    </div>
+
+    <div class="projects">
+      {projetos.map((p) => (
+        <article class="project">
+          <div class="project-header">
+            <div class="project-title">
+              <span class="project-icon">{p.icon}</span>
+              <h2>{p.nome}</h2>
+            </div>
+            <span class={`tag ${p.status === 'Em construção' ? 'tag-muted' : ''}`}>{p.status}</span>
+          </div>
+
+          <p class="project-desc">{p.descricao}</p>
+
+          <div class="project-tags">
+            {p.tags.map((t) => <span class="tag tag-sm">{t}</span>)}
+          </div>
+
+          {p.destaques.length > 0 && (
+            <div class="project-section">
+              <p class="section-mini-label">Destaques técnicos</p>
+              <ul>
+                {p.destaques.map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {p.aprendizados && (
+            <div class="project-section learning">
+              <p class="section-mini-label">Aprendizado</p>
+              <p class="learning-text">{p.aprendizados}</p>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+  .projects { display: flex; flex-direction: column; gap: 0; }
+
+  .project {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .project:last-child { border-bottom: none; }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .project-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .project-icon { font-size: 24px; }
+  .project-title h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .project-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 16px;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tag-sm { font-size: 11px; padding: 2px 8px; }
+  .tag-muted { background: var(--bg-secondary); color: var(--text-muted); }
+
+  .project-section { margin-top: 20px; }
+  .section-mini-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .project-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .project-section ul li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .project-section ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+  }
+
+  .learning { background: var(--bg-secondary); border-radius: 10px; padding: 16px 20px; }
+  .learning-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-style: italic;
+  }
+</style>
